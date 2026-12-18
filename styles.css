@@ -56,6 +56,11 @@ fieldset legend{font-weight:700;padding:0 .4rem}
 @media(min-width:641px){.addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .summary{background:#fdf2f7;border:1px dashed var(--accent);border-radius:12px;padding:.9rem}
 .summary span{color:var(--muted);font-size:.9rem}
+.wa-preview{background:#ece5dd;border:1px solid #d8cfc4;border-radius:14px;padding:.9rem;min-width:0}
+.wa-preview-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-weight:800;margin-bottom:.6rem}
+.wa-preview-tag{font-size:.72rem;font-weight:700;color:#075e54;background:#dcf8c6;padding:.15rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.wa-bubble{background:#dcf8c6;border-radius:12px;border-top-left-radius:2px;padding:.85rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px #0002;font-size:.95rem;line-height:1.5;max-width:100%}
+.wa-preview-note{color:#5b4a42;font-size:.85rem;margin:.6rem 0 0}
 .sticky-book{display:none}
 @media(max-width:640px){.sticky-book{display:block;position:fixed;left:1rem;bottom:1rem;z-index:50;background:var(--accent);color:#fff;font-weight:800;padding:.85rem 1.3rem;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0003}}
 /* Responsive hardening: phone / tablet / desktop */
@@ -75,12 +80,12 @@ input,select,textarea{width:100%;min-width:0}
   .grid{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(3,1fr)}
   .book form{grid-template-columns:1fr 1fr}
-  .book form .summary,.book form .btn.big,.book form .note,.book form fieldset{grid-column:1/-1}
+  .book form .summary,.book form .wa-preview,.book form .btn.big,.book form .note,.book form fieldset{grid-column:1/-1}
 }
 @media(min-width:1025px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .grid.three{grid-template-columns:repeat(3,1fr)}
   .gallery{grid-template-columns:repeat(3,1fr)}
   .book form{grid-template-columns:1fr 1fr}
-  .book form .summary,.book form .btn.big,.book form .note,.book form fieldset{grid-column:1/-1}
+  .book form .summary,.book form .wa-preview,.book form .btn.big,.book form .note,.book form fieldset{grid-column:1/-1}
 }

@@ -63,12 +63,29 @@ function totals() {
   const total = (svc ? svc.price : 0) + addons.reduce((t, a) => t + +a.dataset.price, 0);
   return { svc, addons, total, deposit: Math.round(total * cfg.depositPercent / 100) };
 }
+function buildMessage() {
+  const { svc, addons, total, deposit } = totals();
+  const name = $("nameInput").value.trim(), date = $("dateInput").value,
+    time = $("timeSelect").value, notes = $("notesInput").value.trim();
+  const lines = [`Hello ${cfg.name}! I'd like to book an appointment.`, ``,
+    `Name: ${name || "[your name]"}`,
+    `Service: ${select.value} (from ${svc ? naira(svc.price) : ""})`,
+    `Stylist: ${$("staffSelect").value}`];
+  if (addons.length) lines.push(`Add-ons: ${addons.map(a => a.value).join(", ")}`);
+  lines.push(`Date: ${date || "[pick a date]"}`, `Time: ${time || "[pick a time]"}`,
+    `Estimated total: ${naira(total)} · Deposit (${cfg.depositPercent}%): ${naira(deposit)}`);
+  if (notes) lines.push(`Notes: ${notes}`);
+  lines.push(``, `Please confirm if this slot is available and send deposit details. Thank you!`);
+  return lines.join("\n");
+}
 function updateSummary() {
   const { total, deposit } = totals();
   $("summary").innerHTML = `Estimated total <strong>${naira(total)}</strong> · Deposit to secure slot (${cfg.depositPercent}%) <strong>${naira(deposit)}</strong><br><span>Balance ${naira(total - deposit)} paid at the salon. Final price confirmed on WhatsApp.</span>`;
+  $("waPreview").textContent = buildMessage();
 }
-document.getElementById("bookingForm").addEventListener("change", updateSummary);
-updateSummary();
+const bookingForm = document.getElementById("bookingForm");
+bookingForm.addEventListener("change", updateSummary);
+bookingForm.addEventListener("input", updateSummary);
 
 // Date (no past, closed Sundays) + generated time slots
 const dateInput = $("dateInput");
@@ -85,22 +102,13 @@ function slots() {
     const o = document.createElement("option"); o.textContent = label; sel.appendChild(o);
   }
 }
-dateInput.addEventListener("change", slots); slots();
+dateInput.addEventListener("change", () => { slots(); updateSummary(); }); slots(); updateSummary();
 
 // Booking -> WhatsApp
-document.getElementById("bookingForm").addEventListener("submit", e => {
+bookingForm.addEventListener("submit", e => {
   e.preventDefault();
-  const f = new FormData(e.target), { svc, addons, total, deposit } = totals();
-  if (!f.get("time")) { alert("Please pick another day — closed Sundays."); return; }
-  const lines = [`Hello ${cfg.name}! I'd like to book an appointment.`, ``,
-    `Name: ${f.get("name")}`, `Service: ${f.get("service")} (from ${svc ? naira(svc.price) : ""})`,
-    `Stylist: ${f.get("staff")}`];
-  if (addons.length) lines.push(`Add-ons: ${addons.map(a => a.value).join(", ")}`);
-  lines.push(`Date: ${f.get("date")}`, `Time: ${f.get("time")}`,
-    `Estimated total: ${naira(total)} · Deposit (${cfg.depositPercent}%): ${naira(deposit)}`);
-  if (f.get("notes")) lines.push(`Notes: ${f.get("notes")}`);
-  lines.push(``, `Please confirm if this slot is available and send deposit details. Thank you!`);
-  window.open(`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  if (!$("timeSelect").value) { alert("Please pick another day — closed Sundays."); return; }
+  window.open(`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(buildMessage())}`, "_blank");
 });
 
 // FAQ auto-reply chat widget

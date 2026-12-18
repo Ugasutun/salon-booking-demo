@@ -46,7 +46,7 @@
     <h2>Book your slot</h2>
     <form id="bookingForm">
       <label>Your name
-        <input name="name" required placeholder="e.g. Aisha Bello" autocomplete="name">
+        <input name="name" id="nameInput" required placeholder="e.g. Aisha Bello" autocomplete="name">
       </label>
       <label>Service
         <select name="service" id="serviceSelect" required></select>
@@ -62,9 +62,14 @@
         <select name="time" id="timeSelect" required></select>
       </label>
       <label>Anything we should know? (optional)
-        <textarea name="notes" rows="2" placeholder="e.g. Medium knotless, waist length"></textarea>
+        <textarea name="notes" id="notesInput" rows="2" placeholder="e.g. Medium knotless, waist length"></textarea>
       </label>
       <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="wa-preview" aria-live="polite">
+        <div class="wa-preview-head"><span>💬 WhatsApp message preview</span><span class="wa-preview-tag">updates as you pick</span></div>
+        <div class="wa-bubble" id="waPreview"></div>
+        <p class="wa-preview-note">This is exactly what will be sent when you tap the button below.</p>
+      </div>
       <button class="btn big" type="submit">Send booking on WhatsApp</button>
       <p class="note" id="policy"></p>
     </form>
