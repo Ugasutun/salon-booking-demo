@@ -36,3 +36,19 @@ footer{text-align:center;padding:2rem 1rem;color:var(--muted)}
 #chatForm{display:flex;border-top:1px solid #f3dce6}
 #chatForm input{flex:1;border:0;border-radius:0}
 #chatForm button{background:var(--accent);color:#fff;border:0;padding:0 1.1rem;font-weight:700;cursor:pointer}
+.rating{font-weight:700;color:#ffd9e8}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.filters button{border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:999px;padding:.4rem 1rem;font-weight:700;cursor:pointer}
+.filters button.active{background:var(--accent);color:#fff}
+.badge{background:#ffe3ef;color:var(--accent2);font-size:.72rem;font-weight:800;padding:.15rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.tile{aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;padding:.8rem;color:#fff;font-weight:800;text-shadow:0 1px 8px #0008}
+.stars{color:#e8a13a;letter-spacing:.1em}
+fieldset{border:1px solid #f3dce6;border-radius:12px}
+.addons{display:grid;gap:.5rem}
+.addon{font-weight:500;display:flex;gap:.5rem;align-items:center}
+.addon span{color:var(--accent);font-weight:700;margin-left:auto}
+.summary{background:#fdf2f7;border:1px dashed var(--accent);border-radius:12px;padding:.9rem}
+.summary span{color:var(--muted);font-size:.9rem}
+.sticky-book{display:none}
+@media(max-width:640px){.sticky-book{display:block;position:fixed;left:1rem;bottom:1rem;z-index:50;background:var(--accent);color:#fff;font-weight:800;padding:.85rem 1.3rem;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0003}}

@@ -50,3 +50,12 @@ window.SALON_CONFIG = {
 
 [Ugasutun](https://github.com/Ugasutun) — fullstack developer, Kaduna, Nigeria.
 Stack: HTML, CSS, vanilla JavaScript (template designed to port to Next.js/Node).
+
+## v2 improvements (researched Fresha / Booksy / Square + Nigerian salons)
+
+- Category filter chips + "Popular" badges + "from" pricing (size/length varies)
+- Stylist selection with ratings (Booksy-style), gallery of recent work, client reviews + hero rating
+- Add-ons with live estimated total and **deposit calculator** (30% default; Nigerian salons commonly take 30–50% by transfer, deducted from total) + cancellation/reschedule policy
+- Generated time slots from opening hours, past dates blocked, closed Sundays handled
+- Sticky mobile "Book now", deposit FAQ in chat widget
+- Still fully static + config-driven: staff/gallery/reviews/addons/deposit all in `config.js`
