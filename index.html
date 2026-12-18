@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow &amp; Co. Salon — Book on WhatsApp</title>
+<meta name="description" content="Demo salon booking page: services, prices and WhatsApp booking. Built as a productized automation template for salons and barbershops.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <div class="logo">Glow <span>&amp; Co.</span></div>
+    <a class="nav-cta" href="#book">Book now</a>
+  </nav>
+  <div class="hero-text">
+    <p class="eyebrow">Kaduna · Open Mon–Sat, 9am–8pm</p>
+    <h1>Look good.<br>Book in 30 seconds.</h1>
+    <p class="sub">Pick a service, choose a time, and your booking request lands straight in our WhatsApp. No calls, no waiting for a reply to ask prices.</p>
+    <a class="btn" href="#book">Book an appointment</a>
+    <a class="btn ghost" href="#services">See services &amp; prices</a>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <h2>Services &amp; prices</h2>
+    <div class="grid" id="serviceGrid"></div>
+    <p class="note">Demo prices for a fictional salon — swap in real services per client.</p>
+  </section>
+
+  <section id="book" class="book">
+    <h2>Book your slot</h2>
+    <form id="bookingForm">
+      <label>Your name
+        <input name="name" required placeholder="e.g. Aisha Bello">
+      </label>
+      <label>Service
+        <select name="service" id="serviceSelect" required></select>
+      </label>
+      <label>Preferred date
+        <input type="date" name="date" required>
+      </label>
+      <label>Preferred time
+        <select name="time" required>
+          <option>9:00 AM</option><option>10:30 AM</option><option>12:00 PM</option>
+          <option>2:00 PM</option><option>3:30 PM</option><option>5:00 PM</option><option>6:30 PM</option>
+        </select>
+      </label>
+      <label>Anything we should know? (optional)
+        <textarea name="notes" rows="2" placeholder="e.g. I want knotless braids, medium length"></textarea>
+      </label>
+      <button class="btn big" type="submit">Send booking on WhatsApp</button>
+      <p class="note">Opens WhatsApp with your booking pre-filled. The salon confirms your slot there.</p>
+    </form>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="grid three">
+      <div class="card"><strong>1. Pick</strong><p>Choose service and time on this page.</p></div>
+      <div class="card"><strong>2. Send</strong><p>One tap opens WhatsApp with everything pre-filled.</p></div>
+      <div class="card"><strong>3. Confirm</strong><p>Salon replies to confirm. Reminder before your slot.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Glow &amp; Co. Salon (fictional demo) · Kaduna, Nigeria · Mon–Sat 9am–8pm</p>
+  <p class="note">Demo built by <a href="https://github.com/Ugasutun">Ugasutun</a> — a booking + WhatsApp automation template for salons and barbershops.</p>
+</footer>
+
+<!-- FAQ auto-reply chat widget demo -->
+<div id="chatWidget">
+  <button id="chatToggle" aria-label="Open chat">💬 Ask us</button>
+  <div id="chatPanel" hidden>
+    <div class="chat-head">Glow &amp; Co. assistant <span>auto-replies demo</span></div>
+    <div id="chatBody"></div>
+    <div class="chat-quick">
+      <button data-q="prices">Prices</button>
+      <button data-q="hours">Opening hours</button>
+      <button data-q="location">Location</button>
+      <button data-q="book">How to book</button>
+    </div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="Ask about prices, hours…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
