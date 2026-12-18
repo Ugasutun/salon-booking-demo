@@ -54,7 +54,7 @@ cfg.reviews.forEach(r => {
 // Add-ons + live total/deposit summary (Nigerian deposit norm)
 cfg.addons.forEach(a => {
   const l = document.createElement("label"); l.className = "addon";
-  l.innerHTML = `<input type="checkbox" name="addon" value="${a.name}" data-price="${a.price}"> ${a.name} <span>+${naira(a.price)}</span>`;
+  l.innerHTML = `<input type="checkbox" name="addon" value="${a.name}" data-price="${a.price}"><span class="addon-name">${a.name}</span><span class="addon-price">+${naira(a.price)}</span>`;
   $("addonList").appendChild(l);
 });
 function totals() {
